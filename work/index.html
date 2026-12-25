@@ -1,0 +1,29 @@
+---
+layout: base
+title: 포트폴리오
+description: 이노우스튜디오가 촬영한 건축·인테리어 공간, 병원·기업, 행사 포트폴리오입니다.
+redirect_from: [/space/, /business/, /event/, /landscape/, /landscape-1/]
+---
+{%- assign items = site.projects | sort: "date" | reverse %}
+<section class="wk">
+  <header class="wk-h"><h1>포트폴리오</h1>
+    <div class="tabs">
+      {%- for c in site.data.categories %}<button{% if forloop.first %} class="on"{% endif %} data-f="{{ c[0] }}">{{ c[1].label }}</button>{% endfor %}
+    </div>
+  </header>
+  <div class="wk-g">
+  {%- for p in items %}
+    <a class="wk-i" data-c="{{ p.category }}"{% if p.category != "space" %} hidden{% endif %} href="{{ p.url | relative_url }}">
+      <figure><span class="wk-m"><img src="{{ p.cover | default: p.photos[0] }}" alt="{{ p.title }}" loading="lazy"></span></figure>
+      <span><small>{{ site.data.categories[p.category].label }}</small>{{ p.title }}</span>
+    </a>
+  {%- endfor %}
+  </div>
+</section>
+<script>
+// 화면이 그려지기 전에 주소의 탭을 먼저 골라 공간 사진이 잠깐 비치지 않게 합니다
+(function(){var f=location.hash.slice(1),t=[].slice.call(document.querySelectorAll('.tabs button'));
+if(!t.some(function(b){return b.dataset.f===f}))return;
+t.forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});
+document.querySelectorAll('.wk-i').forEach(function(a){a.hidden=a.dataset.c!==f})})();
+</script>

@@ -1,0 +1,3 @@
+space: { label: Space, ko: 공간 촬영 }
+business: { label: Business, ko: 병원·기업 촬영 }
+event: { label: Event, ko: 행사 촬영 }

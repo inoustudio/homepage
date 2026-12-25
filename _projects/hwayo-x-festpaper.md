@@ -1,0 +1,49 @@
+---
+title: "화요X페스트페이퍼"
+category: event
+date: 2026-10-13
+place: ""
+cover: /images/hwayo-x-festpaper/cover.jpg
+photos:
+  - /images/hwayo-x-festpaper/01.jpg
+  - /images/hwayo-x-festpaper/02.jpg
+  - /images/hwayo-x-festpaper/03.jpg
+  - /images/hwayo-x-festpaper/04.jpg
+  - /images/hwayo-x-festpaper/05.jpg
+  - /images/hwayo-x-festpaper/06.jpg
+  - /images/hwayo-x-festpaper/07.jpg
+  - /images/hwayo-x-festpaper/08.jpg
+  - /images/hwayo-x-festpaper/09.jpg
+  - /images/hwayo-x-festpaper/10.jpg
+  - /images/hwayo-x-festpaper/11.jpg
+  - /images/hwayo-x-festpaper/12.jpg
+  - /images/hwayo-x-festpaper/13.jpg
+  - /images/hwayo-x-festpaper/14.jpg
+  - /images/hwayo-x-festpaper/15.jpg
+  - /images/hwayo-x-festpaper/16.jpg
+  - /images/hwayo-x-festpaper/17.jpg
+  - /images/hwayo-x-festpaper/18.jpg
+  - /images/hwayo-x-festpaper/19.jpg
+  - /images/hwayo-x-festpaper/20.jpg
+  - /images/hwayo-x-festpaper/21.jpg
+  - /images/hwayo-x-festpaper/22.jpg
+  - /images/hwayo-x-festpaper/23.jpg
+  - /images/hwayo-x-festpaper/24.jpg
+  - /images/hwayo-x-festpaper/25.jpg
+  - /images/hwayo-x-festpaper/26.jpg
+  - /images/hwayo-x-festpaper/27.jpg
+  - /images/hwayo-x-festpaper/28.jpg
+  - /images/hwayo-x-festpaper/29.jpg
+  - /images/hwayo-x-festpaper/30.jpg
+  - /images/hwayo-x-festpaper/31.jpg
+  - /images/hwayo-x-festpaper/32.jpg
+  - /images/hwayo-x-festpaper/33.jpg
+  - /images/hwayo-x-festpaper/34.jpg
+  - /images/hwayo-x-festpaper/35.jpg
+  - /images/hwayo-x-festpaper/36.jpg
+  - /images/hwayo-x-festpaper/37.jpg
+  - /images/hwayo-x-festpaper/38.jpg
+  - /images/hwayo-x-festpaper/39.jpg
+redirect_from:
+  - /x-1
+---

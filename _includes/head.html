@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.querySelector("meta[name=viewport]").content="width=device-width, initial-scale=1, maximum-scale=1"</script>
+<script>/* 새로고침하면 보던 위치에서 맨 위로 부드럽게 올라가며 다시 시작 (뒤로 가기는 보던 위치 유지) */(function(){
+var K="inou-y:"+location.pathname;addEventListener("pagehide",function(){try{sessionStorage.setItem(K,String(scrollY))}catch(e){}});
+var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload"||location.hash||!("scrollRestoration" in history))return;
+var y=0;try{y=+sessionStorage.getItem(K)||0}catch(e){}history.scrollRestoration="manual";
+var go=function(){var max=document.documentElement.scrollHeight-innerHeight;var from=Math.min(y,max);if(from<2||matchMedia("(prefers-reduced-motion: reduce)").matches){scrollTo({top:0,behavior:"instant"});return}
+scrollTo({top:from,behavior:"instant"});var dur=Math.min(1100,450+from*.18),t0=0,stop=false,halt=function(){stop=true};
+["wheel","touchstart","keydown","mousedown"].forEach(function(e){addEventListener(e,halt,{once:true,passive:true})});
+var B=function(a,b,t){return 3*a*(1-t)*(1-t)*t+3*b*(1-t)*t*t+t*t*t},e=function(x){var lo=0,hi=1,m;for(var i=0;i<20;i++){m=(lo+hi)/2;if(B(.5,.2,m)<x)lo=m;else hi=m}return B(0,1,m)};
+setTimeout(function(){requestAnimationFrame(function f(now){if(stop)return;if(!t0)t0=now;var t=Math.min(1,(now-t0)/dur);scrollTo({top:from*(1-e(t)),behavior:"instant"});if(t<1)requestAnimationFrame(f)})},250)};
+if(document.readyState==="loading")addEventListener("DOMContentLoaded",go);else go();
+addEventListener("load",function(){history.scrollRestoration="auto"})})()</script>
+{%- capture pt %}{% if page.title %}{{ page.title }} | 이노우스튜디오{% else %}이노우스튜디오 INOU STUDIO | 건축·인테리어, 병원·기업, 행사 촬영{% endif %}{% endcapture %}
+<title>{{ pt | strip }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+{%- assign og = page.cover | default: "/images/daegu-apartment-hanssem/cover.jpg" %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="INOU STUDIO 이노우스튜디오">
+<meta property="og:title" content="{{ pt | strip | escape }}">
+<meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+<meta property="og:image" content="{{ og | absolute_url }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- if page.url == "/" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"이노우스튜디오","alternateName":"INOU STUDIO","url":{{ "/" | absolute_url | jsonify }},"logo":{{ "/assets/img/favicon.png" | absolute_url | jsonify }},"sameAs":[{{ site.data.contact.blog | jsonify }},{{ site.data.contact.instagram | jsonify }},{{ site.data.contact.kakao | jsonify }}]}</script>
+{%- endif %}
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/assets/fonts/pretendard/pretendardvariable-dynamic-subset.css">

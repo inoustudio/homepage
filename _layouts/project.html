@@ -1,0 +1,44 @@
+---
+layout: base
+---
+{%- assign list = site.projects | where: "category", page.category | sort: "date" | reverse -%}
+{%- assign n = list.size -%}
+{%- for p in list -%}{%- if p.url == page.url -%}{%- assign i0 = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign k = i0 | plus: 1 | modulo: n -%}{%- assign nx = list[k] -%}
+{%- assign k = i0 | minus: 1 | plus: n | modulo: n -%}{%- assign pv = list[k] -%}
+{%- if n >= 5 -%}{%- assign offs = "1,2,3,4" | split: "," -%}{%- elsif n == 4 -%}{%- assign offs = "1,2,3" | split: "," -%}{%- elsif n == 3 -%}{%- assign offs = "1,2" | split: "," -%}{%- else -%}{%- assign offs = "1" | split: "," -%}{%- endif -%}
+<section class="pj">
+  <header class="pj-h">
+    <p><a href="{{ '/work/' | relative_url }}">포트폴리오</a> / {{ site.data.categories[page.category].label }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="pj-m">{{ site.data.categories[page.category].ko }}{% if page.place and page.place != "" %} · {{ page.place }}{% endif %}</p>
+  </header>
+  <div class="pj-g rows">
+  {%- assign rows = page.photos | gallery_rows: page.pair %}{%- assign c = 0 %}
+  {%- for row in rows %}
+    {%- for v in page.videos %}{% if row[0].src == v.before %}
+    <video src="{{ v.src }}?v={{ site.time | date: '%s' }}" poster="{{ v.poster }}" aria-label="{{ page.title }} 촬영 영상" autoplay muted loop playsinline preload="metadata"></video>
+    {%- endif %}{% endfor %}
+    <div class="pj-r">
+    {%- for ph in row %}{%- assign c = c | plus: 1 %}
+      <img src="{{ ph.src }}?v={{ site.time | date: '%s' }}" alt="{{ page.title }} {{ c }}" style="flex:{{ ph.r }} 1 0%;aspect-ratio:{{ ph.r }}"{% if c > 2 %} loading="lazy"{% endif %}>
+    {%- endfor %}
+    </div>
+  {%- endfor %}
+  </div>
+  {%- if n > 1 %}
+  <nav class="pj-n" aria-label="다른 작업">
+    <a class="pv" href="{{ pv.url | relative_url }}"><small>← 이전 작업</small>{{ pv.title }}</a>
+    <a class="ls" href="{{ '/work/' | relative_url }}#{{ page.category }}">목록</a>
+    <a class="nx" href="{{ nx.url | relative_url }}"><small>다음 작업 →</small>{{ nx.title }}</a>
+  </nav>
+  <div class="pj-t">
+    {%- for o in offs %}
+    {%- assign k = i0 | plus: o | plus: n | plus: n | modulo: n %}{%- assign q = list[k] %}
+    <a href="{{ q.url | relative_url }}"><figure><img src="{{ q.cover | default: q.photos[0] }}" alt="" loading="lazy"></figure><span>{{ q.title }}</span></a>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <nav class="pj-n"><a class="ls" href="{{ '/work/' | relative_url }}#{{ page.category }}">← 포트폴리오</a></nav>
+  {%- endif %}
+</section>

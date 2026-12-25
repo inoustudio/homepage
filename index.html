@@ -1,0 +1,66 @@
+---
+layout: base
+bodyclass: home
+---
+<section class="hero">
+  <div class="hero-m">
+    {%- for h in site.data.featured.hero %}
+    <figure class="hero-f{% if forloop.first %} on{% endif %}"><img src="{{ h.image }}" alt="{{ h.title }}"{% unless forloop.first %} loading="lazy"{% endunless %}></figure>
+    {%- endfor %}
+  </div>
+  <div class="hero-t">
+    <h1><span><i>공간과 사람,</i></span><span><i>그리고 현장을 촬영합니다.</i></span></h1>
+    <p>건축·인테리어 · 병원·기업 · 학교·기관 · 행사 &nbsp;|&nbsp; 대구·경북 기반 이노우스튜디오 · 전국 출장</p>
+  </div>
+  <div class="hero-n">
+    {%- for h in site.data.featured.hero %}
+    <button data-i="{{ forloop.index0 }}" aria-label="{{ h.label }} 사진 보기"><b>{{ h.label }}</b><span><i></i></span></button>
+    {%- endfor %}
+  </div>
+  <a class="hero-s" href="#about" aria-label="아래로">↓</a>
+</section>
+
+<section class="stm" id="about">
+  <div class="stm-t">
+    <h2>보이는 것 너머의<br>가치까지 담습니다.</h2>
+    <p>INOU는 inner와 outer의 합성어입니다. 겉으로 보이는 모습과 그 안에 담긴 이야기를 함께 촬영합니다.</p>
+  </div>
+  <ol class="stm-f">
+    <li><b>문의</b><span>촬영 종류, 장소, 날짜</span></li>
+    <li><b>견적</b><span>공간 크기·인원·시간 기준</span></li>
+    <li><b>일정 확정</b><span>촬영 내용 확인</span></li>
+    <li><b>촬영</b><span>현장 촬영</span></li>
+    <li><b>보정 후 전달</b><span>3~7일 내 전달</span></li>
+  </ol>
+</section>
+
+<section class="cats">
+  <header class="sec row"><div><h2>촬영 분야 <em>Services</em></h2><p>공간, 병원·기업, 학교·기관, 행사를 촬영합니다.</p></div><a class="more" href="{{ '/info/' | relative_url }}">촬영 안내 보기 <i>→</i></a></header>
+  <div class="cats-g">
+  {%- for c in site.data.featured.cats %}
+    <a class="cat" href="{{ '/info/' | relative_url }}{% unless c.key == 'space' %}#{{ c.key }}{% endunless %}">
+      <span class="cat-m"><img src="{{ c.image }}" alt="" loading="lazy"{% if c.pos %} style="object-position:{{ c.pos }}"{% endif %}></span>
+      <span class="cat-t"><b>{{ c.label }}</b><small>{{ c.ko }}</small></span>
+      <span class="cat-d"><span>{{ c.desc }}</span><em>{{ c.price }}</em></span>
+    </a>
+  {%- endfor %}
+  </div>
+</section>
+
+<section class="scn">
+  <header class="sec row"><div><h2>최근 작업 <em>Recent Work</em></h2></div><div class="scn-b"><button class="pv" aria-label="이전">←</button><button class="nv" aria-label="다음">→</button><a class="more" href="{{ '/work/' | relative_url }}">포트폴리오 보기 <i>→</i></a></div></header>
+  <div class="scn-s">
+  {%- for r in (1..3) %}
+  {%- for s in site.data.featured.scenes %}
+    {%- assign p = site.projects | where_exp: "x", "x.slug == s.slug" | first %}
+    <a class="scn-i" href="{{ p.url | relative_url }}"{% if r != 2 %} data-clone aria-hidden="true" tabindex="-1"{% endif %}><figure><span class="scn-m"><img src="{{ s.image }}" alt="{{ p.title }}" loading="lazy"></span></figure><span><small>{{ site.data.categories[p.category].label }}</small>{{ p.title }}</span></a>
+  {%- endfor %}
+  {%- endfor %}
+  </div>
+</section>
+
+
+<a class="band" href="{{ '/contact/' | relative_url }}">
+  <img src="/images/ojigu/03.jpg" alt="" loading="lazy">
+  <span><small>촬영 일정과 견적을 안내해 드리겠습니다</small><b class="band-l"><u>촬영 문의하기</u> <i>→</i></b></span>
+</a>

@@ -1,0 +1,31 @@
+# 매달 2일 새벽, 저장소에 쌓인 원본 사진 기록을 비워 무료 용량을 지킵니다.
+# 홈페이지에 보이는 사진과 글은 그대로 남습니다.
+name: 저장소 용량 정리
+
+on:
+  schedule:
+    - cron: "0 19 1 * *"   # 매달 1일 19:00 UTC = 2일 새벽 4시 (한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  squash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - name: 기록 정리
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          old=$(git rev-parse HEAD)
+          git checkout --orphan tidy
+          git commit -q -m "저장소 정리 $(date -u +%Y-%m)"
+          git push --force-with-lease=main:$old origin tidy:main

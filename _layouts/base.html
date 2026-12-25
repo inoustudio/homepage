@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+{% if page.sitemap == false %}<meta name="robots" content="noindex, noimageindex">{% endif %}
+{% include head.html %}
+{% comment %} 휴대폰 브라우저의 다크 모드가 사진을 어둡게 바꾸지 않도록 밝은 화면만 쓴다고 알립니다. 삼성 인터넷은 meta 선언을 보고 건너뜁니다(버전에 따라 다름). {% endcomment %}
+<meta name="color-scheme" content="light dark"><style>:root{color-scheme:only light}</style>
+<link rel="stylesheet" href="{{ '/assets/c.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script>document.documentElement.className="js"</script>
+</head>
+<body class="{{ page.bodyclass }}">
+<header class="hd">
+  <a class="logo" href="{{ '/' | relative_url }}"><img class="w" src="/assets/img/logo.png" alt="INOU STUDIO"><img class="k" src="/assets/img/logo-dark.png" alt=""></a>
+  <nav class="hd-n">
+    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="on"{% endif %}>홈</a>
+    <a href="{{ '/work/' | relative_url }}"{% if page.url contains '/work/' %} class="on"{% endif %}>포트폴리오</a>
+    <a href="{{ '/info/' | relative_url }}"{% if page.url contains '/info/' %} class="on"{% endif %}>촬영 안내</a>
+    <a class="hd-cta" href="{{ '/contact/' | relative_url }}">촬영 문의</a>
+  </nav>
+  <button class="mbtn" type="button" aria-expanded="false" aria-controls="menu">메뉴</button>
+</header>
+<nav class="menu" id="menu" hidden>
+  <div class="menu-in">
+    <a href="{{ '/' | relative_url }}"><small>01</small>홈<i>→</i></a>
+    <a href="{{ '/work/' | relative_url }}"><small>02</small>포트폴리오<i>→</i></a>
+    <a href="{{ '/info/' | relative_url }}"><small>03</small>촬영 안내<i>→</i></a>
+    <a href="{{ '/contact/' | relative_url }}"><small>04</small>촬영 문의<i>→</i></a>
+  </div>
+  <img src="/images/daegu-apartment-hanssem/03.jpg" alt="" loading="lazy">
+</nav>
+{{ content }}
+<footer class="ft">
+  <div class="ft-in">
+    <div><img src="/assets/img/logo.png" alt="INOU STUDIO" class="ft-logo"><p>대구·경북 기반 촬영 스튜디오<br>건축·인테리어 · 병원·기업 · 학교·기관 · 행사<br>전국 출장</p></div>
+    <ul><li><a href="{{ '/' | relative_url }}">홈</a></li><li><a href="{{ '/work/' | relative_url }}">포트폴리오</a></li><li><a href="{{ '/info/' | relative_url }}">촬영 안내</a></li><li><a href="{{ '/contact/' | relative_url }}">촬영 문의</a></li></ul>
+    <ul>
+      {%- assign c = site.data.contact %}
+      {%- if c.phone != "" %}<li>{{ c.phone }}</li>{% endif %}
+      {%- if c.email != "" %}<li>{% include email.html e=c.email %}</li>{% endif %}
+      <li>{% include sns.html label=true cls="ft-sns" %}</li>
+    </ul>
+  </div>
+  <p class="ft-c"><span>© {{ site.time | date: "%Y" }} INOU STUDIO. All rights reserved.</span><span class="ft-l"><a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a><a href="{{ '/email-policy/' | relative_url }}">이메일무단수집거부</a></span></p>
+</footer>
+{%- unless page.permalink == '/contact/' %}
+<a class="fab" href="{{ '/contact/' | relative_url }}">촬영 문의 →</a>
+{%- endunless %}
+<button class="totop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="{{ '/assets/c.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

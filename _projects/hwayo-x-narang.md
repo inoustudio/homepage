@@ -1,0 +1,49 @@
+---
+title: "화요X나랑김밥"
+category: event
+date: 2026-10-06
+place: ""
+cover: /images/hwayo-x-narang/cover.jpg
+photos:
+  - /images/hwayo-x-narang/01.jpg
+  - /images/hwayo-x-narang/02.jpg
+  - /images/hwayo-x-narang/03.jpg
+  - /images/hwayo-x-narang/04.jpg
+  - /images/hwayo-x-narang/05.jpg
+  - /images/hwayo-x-narang/06.jpg
+  - /images/hwayo-x-narang/07.jpg
+  - /images/hwayo-x-narang/08.jpg
+  - /images/hwayo-x-narang/09.jpg
+  - /images/hwayo-x-narang/10.jpg
+  - /images/hwayo-x-narang/11.jpg
+  - /images/hwayo-x-narang/12.jpg
+  - /images/hwayo-x-narang/13.jpg
+  - /images/hwayo-x-narang/14.jpg
+  - /images/hwayo-x-narang/15.jpg
+  - /images/hwayo-x-narang/16.jpg
+  - /images/hwayo-x-narang/17.jpg
+  - /images/hwayo-x-narang/18.jpg
+  - /images/hwayo-x-narang/19.jpg
+  - /images/hwayo-x-narang/20.jpg
+  - /images/hwayo-x-narang/21.jpg
+  - /images/hwayo-x-narang/22.jpg
+  - /images/hwayo-x-narang/23.jpg
+  - /images/hwayo-x-narang/24.jpg
+  - /images/hwayo-x-narang/25.jpg
+  - /images/hwayo-x-narang/26.jpg
+  - /images/hwayo-x-narang/27.jpg
+  - /images/hwayo-x-narang/28.jpg
+  - /images/hwayo-x-narang/29.jpg
+  - /images/hwayo-x-narang/30.jpg
+  - /images/hwayo-x-narang/31.jpg
+  - /images/hwayo-x-narang/32.jpg
+  - /images/hwayo-x-narang/33.jpg
+  - /images/hwayo-x-narang/34.jpg
+  - /images/hwayo-x-narang/35.jpg
+  - /images/hwayo-x-narang/36.jpg
+  - /images/hwayo-x-narang/37.jpg
+  - /images/hwayo-x-narang/38.jpg
+  - /images/hwayo-x-narang/39.jpg
+redirect_from:
+  - /x
+---
