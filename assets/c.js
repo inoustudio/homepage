@@ -206,13 +206,18 @@
       const sending = fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(async r => { const j = await r.json().catch(() => ({})); return r.ok && j.success !== 'false' && j.success !== false; })
         .catch(() => false);
-      // 접수 완료는 전송이 실제로 확인됐을 때만 보여 줍니다. 8초 안에 답이 없으면 카카오톡을 안내하고 결과는 계속 기다립니다.
-      let ok = await Promise.race([sending, wait(8000).then(() => null)]);
-      if (ok === null) { kakao('전송 확인이 늦어지고 있습니다.'); ok = await sending; }
-      if (!ok) { setBtn('idle'); btn.style.minWidth = ''; busy = false; kakao('전송이 완료되지 않았습니다.'); return; }
+      // 0.5초 안에 실패가 확인되지 않으면 바로 접수 화면을 보여 주고, 나중에 실패하면 내용을 되살리고 카카오톡을 안내합니다.
+      const saved = [...f.elements].filter(el => el.name && el.name !== '_honey').map(el => [el, el.type === 'checkbox' ? el.checked : el.value]);
+      const fail = () => {
+        saved.forEach(([el, v]) => { if (el.type === 'checkbox') el.checked = v; else el.value = v; });
+        setBtn('idle'); btn.style.minWidth = ''; busy = false; kakao('전송이 완료되지 않았습니다.');
+      };
+      const early = await Promise.race([sending, wait(500).then(() => null)]);
+      if (early === false) return fail();
       f.classList.add('qf-fade'); await wait(200); f.reset(); f.classList.remove('qf-fade');
       setBtn('sent'); say('문의가 접수되었습니다. 확인 후 연락드리겠습니다.', 'ok');
-      setTimeout(() => { setBtn('idle'); btn.style.minWidth = ''; busy = false; }, 3500);
+      const back = setTimeout(() => { setBtn('idle'); btn.style.minWidth = ''; busy = false; }, 3500);
+      if (early === null && !(await sending)) { clearTimeout(back); fail(); }
     });
   }
 }
