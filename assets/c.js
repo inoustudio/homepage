@@ -208,9 +208,9 @@
       const sending = fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(async r => { const j = await r.json().catch(() => ({})); return r.ok && j.success !== 'false' && j.success !== false; })
         .catch(() => false);
-      const early = await Promise.race([sending, wait(1000).then(() => null)]);
+      const early = await Promise.race([sending, wait(500).then(() => null)]);
       if (early === false) return fail();
-      f.classList.add('qf-fade'); await wait(350); f.reset(); f.classList.remove('qf-fade');
+      f.classList.add('qf-fade'); await wait(200); f.reset(); f.classList.remove('qf-fade');
       setBtn('sent'); say('문의가 접수되었습니다. 확인 후 연락드리겠습니다.', 'ok');
       const back = setTimeout(() => { setBtn('idle'); btn.style.minWidth = ''; busy = false; }, 3500);
       if (early === null && !(await sending)) { clearTimeout(back); fail(); }
