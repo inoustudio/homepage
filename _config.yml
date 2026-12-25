@@ -12,6 +12,8 @@ collections:
 defaults:
   - scope: { path: "", type: projects }
     values: { layout: project }
+  - scope: { path: "naverffa50c36e8a5474f6e2b030a56b37712.html" }
+    values: { sitemap: false }
 
 plugins:
   - jekyll-redirect-from
