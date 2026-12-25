@@ -188,11 +188,8 @@
       data._template = 'table';
       data._captcha = 'false';
       data['접수 시각 (한국)'] = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' });
-      const saved = [...f.elements].filter(el => el.name && el.name !== '_honey').map(el => [el, el.type === 'checkbox' ? el.checked : el.value]);
-      const fail = () => {
-        saved.forEach(([el, v]) => { if (el.type === 'checkbox') el.checked = v; else el.value = v; });
-        setBtn('idle'); busy = false;
-        say('전송이 완료되지 않았습니다. 아래 버튼을 누르시면 작성하신 내용이 복사되고 카카오톡 채널이 열립니다. 대화창에 붙여 넣어 보내 주세요.', 'err');
+      const kakao = t => {
+        say(t + ' 아래 버튼을 누르시면 작성하신 내용이 복사되고 카카오톡 채널이 열립니다. 대화창에 붙여 넣어 보내 주세요.', 'err');
         const k = document.createElement('a');
         k.className = 'qf-kk'; k.href = f.dataset.kk; k.target = '_blank'; k.rel = 'noopener'; k.textContent = '카카오톡으로 문의하기 →';
         k.addEventListener('click', () => {
@@ -201,19 +198,21 @@
           if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
         });
         msg.append(k);
+        msg.style.scrollMarginBottom = '24px'; msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       };
       busy = true; btn.style.minWidth = btn.offsetWidth + 'px'; msg.classList.remove('show');
       setBtn('sending');
-      // 실제 전송은 뒤에서 계속 진행합니다(keepalive: 페이지를 떠나도 전송 유지).
+      // keepalive: 보내는 중에 페이지를 떠나도 전송은 계속됩니다.
       const sending = fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(async r => { const j = await r.json().catch(() => ({})); return r.ok && j.success !== 'false' && j.success !== false; })
         .catch(() => false);
-      const early = await Promise.race([sending, wait(500).then(() => null)]);
-      if (early === false) return fail();
+      // 접수 완료는 전송이 실제로 확인됐을 때만 보여 줍니다. 8초 안에 답이 없으면 카카오톡을 안내하고 결과는 계속 기다립니다.
+      let ok = await Promise.race([sending, wait(8000).then(() => null)]);
+      if (ok === null) { kakao('전송 확인이 늦어지고 있습니다.'); ok = await sending; }
+      if (!ok) { setBtn('idle'); btn.style.minWidth = ''; busy = false; kakao('전송이 완료되지 않았습니다.'); return; }
       f.classList.add('qf-fade'); await wait(200); f.reset(); f.classList.remove('qf-fade');
       setBtn('sent'); say('문의가 접수되었습니다. 확인 후 연락드리겠습니다.', 'ok');
-      const back = setTimeout(() => { setBtn('idle'); btn.style.minWidth = ''; busy = false; }, 3500);
-      if (early === null && !(await sending)) { clearTimeout(back); fail(); }
+      setTimeout(() => { setBtn('idle'); btn.style.minWidth = ''; busy = false; }, 3500);
     });
   }
 }
