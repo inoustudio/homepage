@@ -273,7 +273,7 @@
 
 /* 맨 위로 버튼 */
 (function(){var b=document.querySelector(".totop");if(!b)return;if(!document.querySelector(".fab"))document.body.classList.add("no-fab");
-var on=false,tick=false,ft=document.querySelector(".ft"),chk=function(){tick=false;var v=scrollY>innerHeight*1.2;if(v!==on){on=v;b.classList.toggle("show",v)}if(ft){var r=b.getBoundingClientRect();b.classList.toggle("dk",ft.getBoundingClientRect().top<r.top+r.height/2)}};
+var on=false,tick=false,ft=document.querySelector(".ft"),fb=document.querySelector(".fab"),chk=function(){tick=false;var v=scrollY>innerHeight*1.2;if(v!==on){on=v;b.classList.toggle("show",v)}if(ft){var r=b.getBoundingClientRect();var y=ft.getBoundingClientRect().top;b.classList.toggle("dk",y<r.top+r.height/2);if(fb){var q=fb.getBoundingClientRect();fb.classList.toggle("dk",q.height>0&&y<q.top+q.height/2)}}};
 addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(chk)}},{passive:true});chk();
 var B=function(a,c,t){return 3*a*(1-t)*(1-t)*t+3*c*(1-t)*t*t+t*t*t},E=function(x){var lo=0,hi=1,m=0;for(var i=0;i<20;i++){m=(lo+hi)/2;if(B(.5,.2,m)<x)lo=m;else hi=m}return B(0,1,m)};
 b.addEventListener("click",function(){var from=scrollY;if(matchMedia("(prefers-reduced-motion: reduce)").matches){scrollTo(0,0);return}
