@@ -2,8 +2,8 @@
 redirect_from:
   - /og9-2
 title: OG9
-seo_title: "부산 OG9 매장 인테리어 촬영"
-description: "부산 OG9 매장의 외관과 내부 공간을 촬영한 인테리어 촬영 작업입니다. 매장·상업 공간 촬영을 진행합니다."
+seo_title: "OG9 매장 인테리어 촬영"
+description: "OG9 매장의 외관과 내부 공간을 촬영한 인테리어 촬영 작업입니다. 매장·상업 공간 촬영을 진행합니다."
 category: space
 date: 2026-08-25
 place: ""
