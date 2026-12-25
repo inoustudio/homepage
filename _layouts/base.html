@@ -13,7 +13,7 @@
   <a class="logo" href="{{ '/' | relative_url }}"><img class="w" src="/assets/img/logo.png" alt="INOU STUDIO"><img class="k" src="/assets/img/logo-dark.png" alt=""></a>
   <nav class="hd-n">
     <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="on"{% endif %}>홈</a>
-    <a href="{{ '/work/' | relative_url }}"{% if page.url contains '/work/' %} class="on"{% endif %}>포트폴리오</a>
+    <a href="{{ '/work/' | relative_url }}"{% if page.url contains '/work/' or page.cat %} class="on"{% endif %}>포트폴리오</a>
     <a href="{{ '/info/' | relative_url }}"{% if page.url contains '/info/' %} class="on"{% endif %}>촬영 안내</a>
     <a class="hd-cta" href="{{ '/contact/' | relative_url }}">촬영 문의</a>
   </nav>

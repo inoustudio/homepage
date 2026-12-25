@@ -183,9 +183,9 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .wk-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
 .wk-h h1{font-size:clamp(28px,2.8vw,40px)}
 .tabs{display:flex;gap:4px;background:var(--stone);padding:4px;border-radius:10px}
-.tabs button{padding:9px 18px;font-size:14px;color:var(--mute);border-radius:7px;transition:color .25s,background .25s,box-shadow .25s}
-.tabs button:not(.on):hover{color:var(--ink);background:rgba(255,255,255,.55)}
-.tabs button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08),0 1px 1px rgba(0,0,0,.04)}
+.tabs a{padding:9px 18px;font-size:14px;color:var(--mute);border-radius:7px;transition:color .25s,background .25s,box-shadow .25s}
+.tabs a:not(.on):hover{color:var(--ink);background:rgba(255,255,255,.55)}
+.tabs a.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08),0 1px 1px rgba(0,0,0,.04)}
 .wk-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 14px}
 .wk-i figure{margin:0;position:relative;isolation:isolate;border-radius:6px;box-shadow:0 0 3px rgba(0,0,0,.05),2px 3px 10px rgba(0,0,0,.1)}
 .wk-i figure::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;background:#b8b6b2;box-shadow:0 0 6px rgba(0,0,0,.07),2px 5px 16px rgba(0,0,0,.18);opacity:0;transition:opacity .5s cubic-bezier(0,0,.5,1);will-change:opacity}

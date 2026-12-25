@@ -138,11 +138,11 @@
 
   // PC에서는 촬영 안내가 한 화면에 다 보이므로 촬영 분야를 눌러도 해당 위치로 내려가지 않게 합니다
   document.querySelectorAll('a.cat').forEach(a => a.addEventListener('click', () => { if (matchMedia('(min-width: 901px)').matches) a.href = a.href.split('#')[0]; }));
-  const tabs = [...document.querySelectorAll('.tabs button')];
+  const tabs = [...document.querySelectorAll('.tabs a')];
   const filt = f => { tabs.forEach(t => t.classList.toggle('on', t.dataset.f === f)); document.querySelectorAll('.wk-i').forEach(el => el.hidden = f !== 'all' && el.dataset.c !== f); };
   // 고른 탭을 주소에 남겨 새로고침해도 그대로 두고, 탭을 바꾸거나 새로고침할 때는 부드럽게 떠오르게 합니다
   const rise = el => { if (!el) return; el.classList.remove('wk-in'); void el.offsetWidth; el.classList.add('wk-in'); };
-  tabs.forEach(b => b.addEventListener('click', () => { if (b.classList.contains('on')) return; filt(b.dataset.f); history.replaceState(history.state, '', '#' + b.dataset.f); rise(document.querySelector('.wk-g')); }));
+  tabs.forEach(b => b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (b.classList.contains('on')) return; filt(b.dataset.f); history.replaceState(history.state, '', b.getAttribute('href')); rise(document.querySelector('.wk-g')); }));
   if (tabs.length && location.hash) { const f = location.hash.slice(1); if (tabs.some(t => t.dataset.f === f)) filt(f); }
   if (tabs.length && performance.getEntriesByType('navigation')[0]?.type === 'reload') rise(document.querySelector('.wk'));
 
