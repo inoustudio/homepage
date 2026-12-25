@@ -100,16 +100,18 @@
       const home = () => { s.style.scrollSnapType = 'none'; s.scrollLeft = setW(); s.style.scrollSnapType = ''; };
       home(); addEventListener('load', home); addEventListener('resize', () => { s.style.scrollSnapType = 'none'; s.scrollLeft = snapTo(s.scrollLeft); s.style.scrollSnapType = ''; wrap(); });
       const out = () => { const W = setW(); return s.scrollLeft < W * .5 || s.scrollLeft > W * 1.5; };
-      let idle, held = false; const settle = () => { if (!down && !held && !s.classList.contains('drag') && out()) { s.style.scrollSnapType = 'none'; wrap(); s.style.scrollSnapType = ''; } };
+      let idle, held = false; const settle = () => { if (!down && !held && !s.classList.contains('drag')) reach(0);
+        if (!down && !held && !s.classList.contains('drag') && out()) { s.style.scrollSnapType = 'none'; wrap(); s.style.scrollSnapType = ''; } };
       s.addEventListener('scroll', () => { clearTimeout(idle); idle = setTimeout(settle, 140); }, { passive: true });
-      // 손가락으로 밀 때는 기기의 기본 스크롤을 그대로 씁니다. 보통 세기는 한 장, 세게 밀면 두 장, 아주 세게 밀면 네 장까지 넘어갑니다
-      const items = [...s.querySelectorAll('.scn-i')]; let tp = [], from = 0, lv = 1;
-      const reach = n => { if (n === lv) return; lv = n; items.forEach((a, k) => { a.style.scrollSnapStop = (k - from) % n ? 'normal' : ''; }); };
-      s.addEventListener('touchstart', e => { held = true; cancelAnimationFrame(anim); s.classList.remove('drag'); reach(1); from = Math.round(s.scrollLeft / step()); tp = [[e.timeStamp, e.touches[0].clientX]]; }, { passive: true });
+      // 손가락으로 밀 때는 기기의 기본 스크롤을 그대로 씁니다. 보통 세기는 한 장, 세게 밀면 두 장, 아주 세게 밀면 세 장까지 넘어갑니다
+      const items = [...s.querySelectorAll('.scn-i')]; let tp = [], from = 0, lv = 0;
+      // 멈출 수 있는 자리를 지금 카드와 n장 앞뒤로만 둡니다 (0이면 전부)
+      const reach = n => { if (n === lv) return; lv = n; items.forEach((a, k) => { const d = Math.abs(k - from); a.style.scrollSnapAlign = !n || d === 0 || d === n ? '' : 'none'; }); };
+      s.addEventListener('touchstart', e => { held = true; cancelAnimationFrame(anim); s.classList.remove('drag'); from = Math.round(s.scrollLeft / step()); lv = 0; reach(1); tp = [[e.timeStamp, e.touches[0].clientX]]; }, { passive: true });
       s.addEventListener('touchmove', e => {
         tp.push([e.timeStamp, e.touches[0].clientX]); while (tp.length > 2 && e.timeStamp - tp[0][0] > 60) tp.shift();
-        const v = Math.abs(tp[tp.length - 1][1] - tp[0][1]) / Math.max(8, e.timeStamp - tp[0][0]);
-        reach(v > 3 ? 4 : v > 1.5 ? 2 : v < 1 ? 1 : lv);
+        const v = Math.abs(tp[tp.length - 1][1] - tp[0][1]) / Math.max(24, e.timeStamp - tp[0][0]);
+        reach(v > 3.6 ? 3 : v > 1.9 ? 2 : 1);
       }, { passive: true });
       // 앞뒤 사진을 미리 불러와서 넘길 때 멈칫하지 않게 합니다
       let near = false, at = 0;

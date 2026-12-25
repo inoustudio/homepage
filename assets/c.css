@@ -371,3 +371,5 @@ body:not(.home) .ft{margin-top:150px}
 
 .qf-kk{display:table;margin-top:12px;padding:11px 18px;border-radius:999px;background:#191919;color:#fff;font-size:15px;font-weight:600;text-decoration:none}
 @media(min-width:761px){.qf-kk{margin-left:auto}}
+
+@media(pointer:coarse){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}}
