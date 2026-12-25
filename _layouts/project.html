@@ -6,7 +6,7 @@ layout: base
 {%- for p in list -%}{%- if p.url == page.url -%}{%- assign i0 = forloop.index0 -%}{%- endif -%}{%- endfor -%}
 {%- assign k = i0 | plus: 1 | modulo: n -%}{%- assign nx = list[k] -%}
 {%- assign k = i0 | minus: 1 | plus: n | modulo: n -%}{%- assign pv = list[k] -%}
-{%- if n >= 5 -%}{%- assign offs = "1,2,3,4" | split: "," -%}{%- elsif n == 4 -%}{%- assign offs = "1,2,3" | split: "," -%}{%- elsif n == 3 -%}{%- assign offs = "1,2" | split: "," -%}{%- else -%}{%- assign offs = "1" | split: "," -%}{%- endif -%}
+{%- assign offn = n | minus: 1 | at_most: 8 -%}{%- comment -%} PC는 앞의 네 개만, 휴대폰은 여덟 개까지 밀어서 봅니다 {%- endcomment -%}
 <section class="pj">
   <header class="pj-h">
     <p><a href="{{ '/work/' | relative_url }}">포트폴리오</a> / {{ site.data.categories[page.category].label }}</p>
@@ -33,7 +33,7 @@ layout: base
     <a class="nx" href="{{ nx.url | relative_url }}"><small>다음 작업 →</small>{% include ptitle.html p=nx %}</a>
   </nav>
   <div class="pj-t">
-    {%- for o in offs %}
+    {%- for o in (1..offn) %}
     {%- assign k = i0 | plus: o | plus: n | plus: n | modulo: n %}{%- assign q = list[k] %}
     <a href="{{ q.url | relative_url }}"><figure><img src="{{ q.cover | default: q.photos[0] }}" alt="" loading="lazy"></figure><span>{% include ptitle.html p=q %}</span></a>
     {%- endfor %}

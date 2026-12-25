@@ -71,14 +71,15 @@
   if (s) {
     const step = () => s.querySelector('.scn-i').offsetWidth + 14;
     // 부드럽게 미끄러지다 멈추는 이동 (끝으로 갈수록 천천히)
-    let anim = 0;
+    let anim = 0, goal = null;
     // v0: 손을 놓을 때의 속도(px/ms). 그 속도에서 이어서 시작해 끝에서 멈추는 곡선이라 놓는 순간 튀지 않음
     const glide = (to, v0) => {
       cancelAnimationFrame(anim);
       const max = s.scrollWidth - s.clientWidth;
       to = Math.max(0, Math.min(max, to));
       const from = s.scrollLeft, d = to - from, t0 = performance.now();
-      if (Math.abs(d) < 1) { s.classList.remove('drag'); return; }
+      if (Math.abs(d) < 1) { goal = null; s.classList.remove('drag'); return; }
+      goal = to;
       let dur = Math.min(1000, Math.max(650, Math.abs(d) * 1.2));
       if (v0 && v0 * Math.sign(d) > 0) dur = Math.max(420, Math.min(dur, 3 * Math.abs(d) / Math.abs(v0)));
       const m = v0 == null ? 1.6 : Math.max(0, Math.min(3, (v0 * Math.sign(d)) * dur / Math.abs(d)));
@@ -87,7 +88,7 @@
       const tick = now => {
         const t = Math.min(1, (now - t0) / dur);
         s.scrollLeft = from + d * h(t);
-        if (t < 1) anim = requestAnimationFrame(tick); else { s.classList.remove('drag'); wrap(); }
+        if (t < 1) anim = requestAnimationFrame(tick); else { goal = null; s.classList.remove('drag'); wrap(); }
       };
       anim = requestAnimationFrame(tick);
     };
@@ -95,7 +96,7 @@
     // 끝없이 이어지게: 같은 목록을 세 번 깔고, 가운데 묶음을 벗어나면 같은 모양의 위치로 몰래 옮깁니다
     const loopN = s.querySelectorAll('.scn-i:not([data-clone])').length;
     const setW = () => loopN * step();
-    const wrap = () => { const W = setW(); if (!loopN || !W) return 0; let dx = 0; if (s.scrollLeft < W * .5) dx = W; else if (s.scrollLeft > W * 1.5) dx = -W; if (dx) s.scrollLeft += dx; return dx; };
+    const wrap = () => { const W = setW(); if (!loopN || !W) return 0; let dx = 0; if (s.scrollLeft < W * .5) dx = W; else if (s.scrollLeft > W * 1.5) dx = -W; if (dx) { s.scrollLeft += dx; if (goal !== null) goal += dx; } return dx; };
     if (loopN && s.querySelector('[data-clone]')) {
       const home = () => { s.style.scrollSnapType = 'none'; s.scrollLeft = setW(); s.style.scrollSnapType = ''; };
       home(); addEventListener('load', home); addEventListener('resize', () => { s.style.scrollSnapType = 'none'; s.scrollLeft = snapTo(s.scrollLeft); s.style.scrollSnapType = ''; wrap(); });
@@ -104,29 +105,34 @@
     }
     document.querySelector('.scn .pv').onclick = () => { cancelAnimationFrame(anim); wrap(); glide(snapTo(s.scrollLeft) - step()); };
     document.querySelector('.scn .nv').onclick = () => { cancelAnimationFrame(anim); wrap(); glide(snapTo(s.scrollLeft) + step()); };
-    // 마우스로 끌어서 넘기기
-    let down = false, moved = false, x0 = 0, l0 = 0, pts = [];
+    // 끌어서 넘기기. 손가락으로 밀 때는 세게 밀어도 한 번에 한 장만 넘어갑니다
+    let down = false, moved = false, x0 = 0, l0 = 0, pts = [], one = false, base = 0;
     s.addEventListener('dragstart', e => e.preventDefault());
     s.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (!e.isPrimary || e.button !== 0) return;
+      one = e.pointerType !== 'mouse';
       cancelAnimationFrame(anim); s.classList.remove('drag'); wrap();
+      base = snapTo(goal === null ? s.scrollLeft : goal); if (one && goal !== null) s.classList.add('drag'); goal = null;
       down = true; moved = false; x0 = e.clientX; l0 = s.scrollLeft; pts = [[performance.now(), e.clientX]];
     });
     addEventListener('pointermove', e => {
-      if (!down) return;
+      if (!down || !e.isPrimary) return;
       const dx = e.clientX - x0;
       if (!moved && Math.abs(dx) > 5) { moved = true; s.classList.add('drag'); }
       if (!moved) return;
       const now = performance.now(); pts.push([now, e.clientX]); while (pts.length > 2 && now - pts[0][0] > 100) pts.shift();
-      s.scrollLeft = l0 - dx;
+      const w = step();
+      s.scrollLeft = one ? Math.max(base - w, Math.min(base + w, l0 - dx)) : l0 - dx;
     });
-    addEventListener('pointerup', () => {
-      if (!down) return; down = false;
-      if (!moved) return;
+    addEventListener('pointercancel', e => { if (down && e.isPrimary) { down = false; glide(base); } });
+    addEventListener('pointerup', e => {
+      if (!down || !e.isPrimary) return; down = false;
+      if (!moved) { if (one && s.classList.contains('drag')) glide(base); return; }
       // 손을 놓기 직전 0.1초 동안의 속도로 관성을 계산
       const [ta, xa] = pts[0], [tb, xb] = pts[pts.length - 1];
       const v = performance.now() - tb > 80 ? 0 : (xb - xa) / Math.max(16, tb - ta);
       const w = step(), cur = s.scrollLeft;
+      if (one) { const q = Math.abs(v) > .25 ? -Math.sign(v) : cur - base > w * .2 ? 1 : cur - base < -w * .2 ? -1 : 0; glide(base + q * w, -v); return; }
       let target = snapTo(cur - v * 320);
       // 살짝만 끌어도 끈 방향으로 한 장은 넘어가게
       const drag = l0 - cur;
@@ -149,16 +155,38 @@
   const pics = [...document.querySelectorAll('.pj-g img')];
   if (pics.length) {
     const lb = document.createElement('div'); lb.className = 'lb'; lb.hidden = true;
-    lb.innerHTML = '<img alt=""><button class="x" aria-label="닫기">×</button><button class="l" aria-label="이전">‹</button><button class="r" aria-label="다음">›</button>';
+    lb.innerHTML = '<div class="lb-s"><img alt=""></div><div class="lb-s"><img alt=""></div><div class="lb-s"><img alt=""></div><button class="x" aria-label="닫기">×</button><button class="l" aria-label="이전">‹</button><button class="r" aria-label="다음">›</button>';
     document.body.append(lb);
-    const big = lb.querySelector('img'); let i = 0;
-    const show = k => { i = (k + pics.length) % pics.length; big.src = pics[i].src; };
+    // 이전·현재·다음 사진 세 칸을 나란히 두고, 손으로 밀면 칸이 함께 움직입니다
+    let sl = [...lb.querySelectorAll('.lb-s')], i = 0;
+    const at = k => pics[(k + pics.length) % pics.length].src;
+    const put = (dx, mv) => sl.forEach((el, k) => { el.classList.toggle('mv', !!mv && mv !== k); el.style.transform = `translate3d(calc(${(k - 1) * 100}% + ${dx}px),0,0)`; });
+    const fill = () => sl.forEach((el, k) => { const im = el.firstChild, u = at(i + k - 1); if (im.src !== u) im.src = u; });
+    const show = k => { i = (k + pics.length) % pics.length; put(0); fill(); };
+    // 옆 칸으로 넘김: 반대쪽 끝으로 돌아가는 칸은 보이지 않게 바로 옮깁니다
+    const turn = d => { i = (i + d + pics.length) % pics.length; if (d > 0) sl.push(sl.shift()); else sl.unshift(sl.pop()); put(0, d > 0 ? 2 : -1); if (d < 0) sl[0].classList.remove('mv'); fill(); };
+    let tx = 0, ty = 0, tt = 0, dir = '', dx = 0;
+    const vv = window.visualViewport, zoomed = () => vv && vv.scale > 1.02;
+    if (vv) vv.addEventListener('resize', () => lb.classList.toggle('zm', zoomed()));
+    lb.addEventListener('touchstart', e => { dir = e.touches.length > 1 || zoomed() || pics.length < 2 ? 'no' : ''; if (dir) { put(0, -1); return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = e.timeStamp; dx = 0; }, { passive: true });
+    lb.addEventListener('touchmove', e => {
+      if (dir === 'no') return;
+      const mx = e.touches[0].clientX - tx, my = e.touches[0].clientY - ty;
+      if (!dir) { if (Math.hypot(mx, my) < 8) return; dir = Math.abs(mx) > Math.abs(my) ? 'x' : 'no'; if (dir === 'no') return; }
+      dx = mx; put(dx);
+    }, { passive: true });
+    const up = e => {
+      if (dir !== 'x') return; dir = '';
+      const fast = Math.abs(dx) / Math.max(1, e.timeStamp - tt) > .3 && Math.abs(dx) > 24;
+      if (e.type !== 'touchcancel' && (fast || Math.abs(dx) > innerWidth * .22)) turn(dx < 0 ? 1 : -1); else put(0, -1);
+    };
+    lb.addEventListener('touchend', up); lb.addEventListener('touchcancel', up);
     const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
     pics.forEach((im, k) => im.addEventListener('click', () => { show(k); lb.hidden = false; document.body.style.overflow = 'hidden'; }));
     lb.querySelector('.x').onclick = close;
     lb.querySelector('.l').onclick = e => { e.stopPropagation(); show(i - 1); };
     lb.querySelector('.r').onclick = e => { e.stopPropagation(); show(i + 1); };
-    lb.onclick = e => { if (e.target === lb) close(); };
+    lb.onclick = e => { if (e.target === lb || e.target.classList.contains('lb-s')) close(); };
     addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
   }
 }
