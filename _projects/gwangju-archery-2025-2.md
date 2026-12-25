@@ -1,5 +1,6 @@
 ---
 title: "2025 광주 세계양궁선수권대회"
+sitemap: false
 category: event
 date: 2026-10-20
 place: ""

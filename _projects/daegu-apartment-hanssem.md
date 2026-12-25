@@ -1,5 +1,6 @@
 ---
 title: "대구 아파트 한샘"
+sitemap: false
 category: space
 date: 2026-11-24
 place: ""

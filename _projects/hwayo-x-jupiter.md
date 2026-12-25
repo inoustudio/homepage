@@ -1,5 +1,6 @@
 ---
 title: "화요X주피터"
+sitemap: false
 category: event
 date: 2026-09-29
 place: ""

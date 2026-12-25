@@ -1,5 +1,6 @@
 ---
 title: "진해 마음상점 연주회"
+sitemap: false
 category: event
 date: 2026-11-24
 place: ""

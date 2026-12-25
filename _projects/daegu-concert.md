@@ -1,5 +1,7 @@
 ---
 title: "대구 연주회"
+seo_title: "대구 연주회 촬영"
+description: "대구에서 열린 연주회 무대와 연주자를 촬영한 작업입니다. 연주회·독주회 공연 촬영을 진행합니다."
 category: event
 date: 2026-11-10
 place: ""

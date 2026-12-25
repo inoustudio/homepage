@@ -1,5 +1,7 @@
 ---
 title: "사라우츠"
+seo_title: "사라우츠 매장 인테리어 촬영"
+description: "사라우츠 매장의 홀과 바, 테이블 공간을 촬영한 작업입니다. 식당·매장 인테리어 촬영을 진행합니다."
 category: space
 date: 2026-11-10
 place: ""

@@ -1,6 +1,7 @@
 ---
 title: "파라다이스시티 협업"
 gallery: rows
+sitemap: false
 category: space
 date: 2026-09-22
 place: ""

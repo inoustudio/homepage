@@ -1,5 +1,6 @@
 ---
 title: "하우스소서"
+sitemap: false
 category: space
 date: 2026-08-04
 place: ""

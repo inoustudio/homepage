@@ -3,6 +3,7 @@ gallery: rows
 redirect_from:
   - /2-2
 title: 파라다이스시티 협업
+sitemap: false
 category: space
 date: 2026-09-08
 place: ""

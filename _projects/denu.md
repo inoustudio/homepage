@@ -1,5 +1,7 @@
 ---
 title: "데누"
+seo_title: "데누 매장 외관 촬영"
+description: "데누 매장의 외관과 간판을 촬영한 작업입니다. 상업 공간의 건축·외관 촬영을 진행합니다."
 category: space
 date: 2026-10-20
 place: ""

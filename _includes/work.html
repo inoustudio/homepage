@@ -9,8 +9,8 @@
   <div class="wk-g">
   {%- for p in items %}
     <a class="wk-i" data-c="{{ p.category }}"{% if p.category != cat %} hidden{% endif %} href="{{ p.url | relative_url }}">
-      <figure><span class="wk-m"><img src="{{ p.cover | default: p.photos[0] }}" alt="{{ p.title }}" loading="lazy"></span></figure>
-      <span><small>{{ site.data.categories[p.category].label }}</small>{{ p.title }}</span>
+      <figure><span class="wk-m"><img src="{{ p.cover | default: p.photos[0] }}" alt="{% if p.sitemap == false %}{{ site.data.categories[p.category].ko }}{% else %}{{ p.seo_title | default: p.title }}{% endif %}" loading="lazy"></span></figure>
+      <span><small>{{ site.data.categories[p.category].label }}</small>{% include ptitle.html p=p %}</span>
     </a>
   {%- endfor %}
   </div>

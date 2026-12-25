@@ -1,5 +1,6 @@
 ---
 title: "광주요 이천공장"
+sitemap: false
 category: space
 date: 2026-09-29
 place: ""

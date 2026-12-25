@@ -2,6 +2,8 @@
 redirect_from:
   - /2
 title: 데누 쇼룸
+seo_title: "데누 쇼룸 제품 진열 공간 촬영"
+description: "제품이 진열된 데누 쇼룸을 촬영한 작업입니다. 브랜드 매장과 쇼룸 촬영을 진행합니다."
 category: space
 date: 2026-11-03
 place: ""

@@ -1,5 +1,6 @@
 ---
 title: "보틀캠프"
+sitemap: false
 category: space
 date: 2026-09-01
 place: ""

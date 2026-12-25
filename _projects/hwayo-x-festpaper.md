@@ -1,5 +1,6 @@
 ---
 title: "화요X페스트페이퍼"
+sitemap: false
 category: event
 date: 2026-10-13
 place: ""

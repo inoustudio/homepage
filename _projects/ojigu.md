@@ -2,6 +2,8 @@
 redirect_from:
   - /16a268bf0973d2
 title: OG9
+seo_title: "OG9 매장 내부 공간 촬영"
+description: "OG9 매장의 내부 공간과 조명, 식물 연출을 촬영한 작업입니다. 매장·상업 공간 촬영을 진행합니다."
 category: space
 date: 2026-08-18
 place: ""

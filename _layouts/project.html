@@ -21,21 +21,21 @@ layout: base
     {%- endif %}{% endfor %}
     <div class="pj-r">
     {%- for ph in row %}{%- assign c = c | plus: 1 %}
-      <img src="{{ ph.src }}?v={{ site.time | date: '%s' }}" alt="{{ page.title }} {{ c }}" style="flex:{{ ph.r }} 1 0%;aspect-ratio:{{ ph.r }}"{% if c > 2 %} loading="lazy"{% endif %}>
+      <img src="{{ ph.src }}?v={{ site.time | date: '%s' }}" alt="{{ page.seo_title | default: page.title }} {{ c }}" style="flex:{{ ph.r }} 1 0%;aspect-ratio:{{ ph.r }}"{% if c > 2 %} loading="lazy"{% endif %}>
     {%- endfor %}
     </div>
   {%- endfor %}
   </div>
   {%- if n > 1 %}
   <nav class="pj-n" aria-label="다른 작업">
-    <a class="pv" href="{{ pv.url | relative_url }}"><small>← 이전 작업</small>{{ pv.title }}</a>
+    <a class="pv" href="{{ pv.url | relative_url }}"><small>← 이전 작업</small>{% include ptitle.html p=pv %}</a>
     <a class="ls" href="{{ '/work/' | relative_url }}#{{ page.category }}">목록</a>
-    <a class="nx" href="{{ nx.url | relative_url }}"><small>다음 작업 →</small>{{ nx.title }}</a>
+    <a class="nx" href="{{ nx.url | relative_url }}"><small>다음 작업 →</small>{% include ptitle.html p=nx %}</a>
   </nav>
   <div class="pj-t">
     {%- for o in offs %}
     {%- assign k = i0 | plus: o | plus: n | plus: n | modulo: n %}{%- assign q = list[k] %}
-    <a href="{{ q.url | relative_url }}"><figure><img src="{{ q.cover | default: q.photos[0] }}" alt="" loading="lazy"></figure><span>{{ q.title }}</span></a>
+    <a href="{{ q.url | relative_url }}"><figure><img src="{{ q.cover | default: q.photos[0] }}" alt="" loading="lazy"></figure><span>{% include ptitle.html p=q %}</span></a>
     {%- endfor %}
   </div>
   {%- else %}

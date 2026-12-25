@@ -1,5 +1,7 @@
 ---
 title: "데누 카페"
+seo_title: "데누 카페 인테리어 촬영"
+description: "데누 카페의 내부 공간과 가구를 촬영한 작업입니다. 카페·매장 인테리어 촬영을 진행합니다."
 category: space
 date: 2026-10-13
 place: ""

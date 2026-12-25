@@ -2,6 +2,7 @@
 redirect_from:
   - /2-1
 title: 하우스소서
+sitemap: false
 category: space
 date: 2026-07-28
 place: ""

@@ -1,5 +1,6 @@
 ---
 title: "부산 하이린의원"
+sitemap: false
 category: business
 date: 2026-12-24
 place: ""

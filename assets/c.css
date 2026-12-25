@@ -361,3 +361,6 @@ body:not(.home) .ft{margin-top:150px}
 @media(prefers-reduced-motion:reduce){.wk-in{animation:none}}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.hero-f img{transform:none!important}.hero-m,.hero-t,.hero-n,.hero-s{transform:none!important}.rv{opacity:1;transform:none}.rv-h .ln>i{transform:none!important}.cat img,.band img{translate:none!important;scale:1.1!important}.qf-ck{stroke-dashoffset:0}}
+
+/* 검색에서 막은 작업 이름: 화면에만 표시 */
+.nt::after{content:attr(data-t)}

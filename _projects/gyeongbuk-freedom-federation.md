@@ -1,5 +1,6 @@
 ---
 title: "경북 자유총연맹 이취임식"
+sitemap: false
 category: event
 date: 2026-09-22
 place: ""

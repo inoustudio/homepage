@@ -1,5 +1,7 @@
 ---
 title: "데누 쇼룸"
+seo_title: "데누 쇼룸 인테리어 촬영"
+description: "데누 쇼룸의 내부 공간과 진열 구조를 촬영한 작업입니다. 쇼룸·매장 인테리어 촬영을 진행합니다."
 category: space
 date: 2026-10-27
 place: ""

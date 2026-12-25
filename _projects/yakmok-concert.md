@@ -1,5 +1,7 @@
 ---
 title: "약목 음악회"
+seo_title: "약목 음악회 행사 촬영"
+description: "약목 음악회의 무대와 관객, 현장 전경을 촬영한 작업입니다. 지역 축제와 음악회 행사 촬영을 진행합니다."
 category: event
 date: 2026-11-03
 place: ""

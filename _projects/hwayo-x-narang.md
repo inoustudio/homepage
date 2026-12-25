@@ -1,5 +1,6 @@
 ---
 title: "화요X나랑김밥"
+sitemap: false
 category: event
 date: 2026-10-06
 place: ""

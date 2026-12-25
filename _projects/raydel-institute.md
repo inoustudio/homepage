@@ -1,5 +1,6 @@
 ---
 title: "레이델연구원"
+sitemap: false
 category: business
 date: 2026-11-24
 place: ""
