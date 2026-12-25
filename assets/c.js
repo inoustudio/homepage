@@ -181,7 +181,7 @@
       if (!f.checkValidity()) { say('* 표시된 항목을 모두 채우고 개인정보 수집에 동의해 주세요.', 'err'); f.reportValidity(); return; }
       if (f._honey.value) return;
       const to = f.dataset.tu && f.dataset.td ? f.dataset.tu + '\u0040' + f.dataset.td : '';
-      if (!to) { say('문의 양식을 연결하는 중입니다. 잠시 인스타그램이나 블로그로 문의해 주세요.', 'err'); return; }
+      if (!to) { say('문의 양식을 연결하는 중입니다. 카카오톡 채널로 문의해 주세요.', 'err'); return; }
       const data = Object.fromEntries(new FormData(f));
       delete data._honey;
       data._subject = '[홈페이지 문의] ' + (data['이름'] || '');
@@ -192,7 +192,15 @@
       const fail = () => {
         saved.forEach(([el, v]) => { if (el.type === 'checkbox') el.checked = v; else el.value = v; });
         setBtn('idle'); busy = false;
-        say('전송이 완료되지 않았습니다. 작성하신 내용은 그대로 두었으니 다시 보내 주시거나 인스타그램으로 문의해 주세요.', 'err');
+        say('전송이 완료되지 않았습니다. 아래 버튼을 누르시면 작성하신 내용이 복사되고 카카오톡 채널이 열립니다. 대화창에 붙여 넣어 보내 주세요.', 'err');
+        const k = document.createElement('a');
+        k.className = 'qf-kk'; k.href = f.dataset.kk; k.target = '_blank'; k.rel = 'noopener'; k.textContent = '카카오톡으로 문의하기 →';
+        k.addEventListener('click', () => {
+          const text = [...f.elements].filter(el => el.name && el.name[0] !== '_' && el.type !== 'checkbox' && el.value.trim())
+            .map(el => (el.name === 'email' ? '이메일' : el.name) + ': ' + el.value.trim()).join('\n');
+          if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+        });
+        msg.append(k);
       };
       busy = true; btn.style.minWidth = btn.offsetWidth + 'px'; msg.classList.remove('show');
       setBtn('sending');

@@ -364,3 +364,5 @@ body:not(.home) .ft{margin-top:150px}
 
 /* 검색에서 막은 작업 이름: 화면에만 표시 */
 .nt::after{content:attr(data-t)}
+
+.qf-kk{display:table;margin-top:12px;padding:11px 18px;border-radius:999px;background:#191919;color:#fff;font-size:15px;font-weight:600;text-decoration:none}

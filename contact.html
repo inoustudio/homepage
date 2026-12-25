@@ -17,7 +17,7 @@ permalink: /contact/
       {% include sns.html label=true cls="ct-sns" %}
     </div>
   </div>
-  <form class="qf" id="qf" {% assign fp = c.form_email | split: "@" %}data-tu="{{ fp[0] }}" data-td="{{ fp[1] }}" novalidate>
+  <form class="qf" id="qf" {% assign fp = c.form_email | split: "@" %}data-tu="{{ fp[0] }}" data-td="{{ fp[1] }}" data-kk="{{ c.kakao }}" novalidate>
     <div class="qf-r">
       <label><span>이름 또는 업체명 <i>*</i></span><input name="이름" required autocomplete="name"></label>
       <label><span>연락처 <i>*</i></span><input name="연락처" required type="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
