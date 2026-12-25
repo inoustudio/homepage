@@ -92,22 +92,30 @@
       anim = requestAnimationFrame(tick);
     };
     const snapTo = x => { const w = step(); return Math.round(x / w) * w; };
-    // 끝없이 이어지게: 같은 목록을 세 번 깔고, 가운데 묶음을 벗어나면 같은 모양의 위치로 몰래 옮깁니다
+    // 끝없이 이어지게: 같은 목록을 여러 번 깔고, 멈췄을 때 가운데 묶음의 같은 자리로 몰래 옮깁니다.
+    // 쉬지 않고 계속 넘겨도 끝에 닿지 않도록 앞뒤로 다섯 묶음씩 둡니다
     const loopN = s.querySelectorAll('.scn-i:not([data-clone])').length;
     const setW = () => loopN * step();
-    const wrap = () => { const W = setW(); if (!loopN || !W) return 0; let dx = 0; if (s.scrollLeft < W * .5) dx = W; else if (s.scrollLeft > W * 1.5) dx = -W; if (dx) s.scrollLeft += dx; return dx; };
+    const MID = 5;
     if (loopN && s.querySelector('[data-clone]')) {
-      const home = () => { s.style.scrollSnapType = 'none'; s.scrollLeft = setW(); s.style.scrollSnapType = ''; };
+      const set = [...s.querySelectorAll('[data-clone]')].slice(0, loopN);
+      const more = () => { const f = document.createDocumentFragment(); for (let m = 1; m < MID; m++) set.forEach(a => f.append(a.cloneNode(true))); return f; };
+      s.prepend(more()); s.append(more());
+    }
+    const wrap = () => { const W = setW(); if (!loopN || !W) return 0; const dx = -Math.round(s.scrollLeft / W - MID) * W; if (dx) s.scrollLeft += dx; return dx; };
+    if (loopN && s.querySelector('[data-clone]')) {
+      const home = () => { s.style.scrollSnapType = 'none'; s.scrollLeft = setW() * MID; s.style.scrollSnapType = ''; };
       home(); addEventListener('load', home); addEventListener('resize', () => { s.style.scrollSnapType = 'none'; s.scrollLeft = snapTo(s.scrollLeft); s.style.scrollSnapType = ''; wrap(); });
-      const out = () => { const W = setW(); return s.scrollLeft < W * .5 || s.scrollLeft > W * 1.5; };
+      const out = () => { const W = setW(); return Math.abs(s.scrollLeft / W - MID) > .5; };
       let idle, held = false; const settle = () => { if (!down && !held && !s.classList.contains('drag')) reach(0);
         if (!down && !held && !s.classList.contains('drag') && out()) { s.style.scrollSnapType = 'none'; wrap(); s.style.scrollSnapType = ''; } };
       s.addEventListener('scroll', () => { clearTimeout(idle); idle = setTimeout(settle, 140); }, { passive: true });
       // 손가락으로 밀 때는 기기의 기본 스크롤을 그대로 씁니다. 보통 세기는 한 장, 세게 밀면 두 장, 아주 세게 밀면 세 장까지 넘어갑니다
       const items = [...s.querySelectorAll('.scn-i')]; let tp = [], from = 0, lv = 0;
       // 멈출 수 있는 자리를 지금 카드와 n장 앞뒤로만 둡니다 (0이면 전부)
-      const reach = n => { if (n === lv) return; lv = n; items.forEach((a, k) => { const d = Math.abs(k - from); a.style.scrollSnapAlign = !n || d === 0 || d === n ? '' : 'none'; }); };
-      s.addEventListener('touchstart', e => { held = true; cancelAnimationFrame(anim); s.classList.remove('drag'); from = Math.round(s.scrollLeft / step()); lv = 0; reach(1); tp = [[e.timeStamp, e.touches[0].clientX]]; }, { passive: true });
+      let set = [];
+      const reach = n => { if (n === lv) return; lv = n; set.forEach(a => { a.style.scrollSnapAlign = ''; }); set = n ? items.slice(Math.max(0, from - 14), from + 15).filter(a => { const d = Math.abs(items.indexOf(a) - from); return d && d !== n; }) : []; set.forEach(a => { a.style.scrollSnapAlign = 'none'; }); };
+      s.addEventListener('touchstart', e => { held = true; cancelAnimationFrame(anim); s.classList.remove('drag'); from = Math.round(s.scrollLeft / step()); lv = -1; reach(1); tp = [[e.timeStamp, e.touches[0].clientX]]; }, { passive: true });
       s.addEventListener('touchmove', e => {
         tp.push([e.timeStamp, e.touches[0].clientX]); while (tp.length > 2 && e.timeStamp - tp[0][0] > 60) tp.shift();
         const v = Math.abs(tp[tp.length - 1][1] - tp[0][1]) / Math.max(24, e.timeStamp - tp[0][0]);
@@ -115,7 +123,7 @@
       }, { passive: true });
       // 앞뒤 사진을 미리 불러와서 넘길 때 멈칫하지 않게 합니다
       let near = false, at = 0;
-      const ahead = () => { if (!near) return; const k = Math.round(s.scrollLeft / step()); items.slice(Math.max(0, k - 4), k + 5).forEach(a => { a.querySelector('img').loading = 'eager'; }); };
+      const ahead = () => { if (!near) return; const k = Math.round(s.scrollLeft / step()); for (let j = k - 5; j <= k + 5; j++) [j, ((j % loopN) + loopN) % loopN + MID * loopN].forEach(q => { if (items[q]) items[q].querySelector('img').loading = 'eager'; }); };
       s.addEventListener('scroll', () => { clearTimeout(at); at = setTimeout(ahead, 60); }, { passive: true });
       if ('IntersectionObserver' in window) new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { near = true; ahead(); ob.disconnect(); } }, { rootMargin: '900px 0px' }).observe(s);
       const free = () => { held = false; clearTimeout(idle); idle = setTimeout(settle, 140); };

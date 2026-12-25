@@ -373,3 +373,12 @@ body:not(.home) .ft{margin-top:150px}
 @media(min-width:761px){.qf-kk{margin-left:auto}}
 
 @media(pointer:coarse){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}}
+
+/* 최근 작업: PC에서도 양끝에 같은 너비로 앞뒤 작업이 보이게 (화면 폭에 맞춰 가운데 카드 수만 바뀜) */
+@media(min-width:901px){.scn-s{--p:calc((100% - 68vw - 14px)/2);padding-left:var(--p);padding-right:var(--p);scroll-padding:0 var(--p)}}
+@media(min-width:1530px){.scn-s{--p:calc((100% - 1054px)/2)}}
+@media(min-width:1668px){.scn-s{--p:calc((100% - 1588px)/2)}}
+@media(min-width:2202px){.scn-s{--p:calc((100% - 2122px)/2)}}
+@media(min-width:2736px){.scn-s{--p:calc((100% - 2656px)/2)}}
+@media(min-width:3270px){.scn-s{--p:calc((100% - 3190px)/2)}}
+@media(min-width:3804px){.scn-s{--p:calc((100% - 3724px)/2)}}
