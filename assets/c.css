@@ -115,7 +115,7 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .scn-b button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%}
 .scn-b button:hover{border-color:var(--ink)}
 .scn-b .more{margin-left:14px}
-.scn-s{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-y pinch-zoom;scroll-snap-type:x mandatory;scroll-padding:0 28px;padding:12px 28px 10px;margin-top:-12px;scrollbar-width:none}
+.scn-s{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;scroll-snap-type:x mandatory;scroll-padding:0 28px;padding:12px 28px 10px;margin-top:-12px;scrollbar-width:none}
 .scn-s::-webkit-scrollbar{display:none}
 @media(hover:hover){.scn-s{cursor:grab}}
 .scn-s.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
@@ -313,7 +313,7 @@ body:not(.home) .ft{margin-top:150px}
   .stm-f li{grid-template-columns:36px 1fr}.stm-f span{grid-column:2}
   .sec{padding:0 16px}.sec.row{flex-direction:column;align-items:flex-start;gap:16px}
   .cats{padding:80px 0}
-  .scn{padding-top:90px}.scn-s{padding:12px 16px 10px;scroll-padding:0 16px}.scn-i{flex-basis:78vw}
+  .scn{padding-top:90px}.scn-s{padding:12px 10vw 10px;scroll-padding:0 10vw}.scn-i{flex-basis:80vw;scroll-snap-stop:always}
   .price{padding-top:90px}.x-price{grid-template-columns:1fr;padding:0 16px}
   .band{margin-top:100px;height:300px;min-height:0}
   .band img{scale:1!important;translate:none!important;transition:none!important}.band span{left:16px;bottom:30px}
