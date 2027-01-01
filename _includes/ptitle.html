@@ -1,0 +1,1 @@
+{% comment %}검색에서 막은 작업(sitemap: false)은 이름을 화면에만 보이게 하고 본문 글자로는 넣지 않습니다{% endcomment %}{% if include.p.sitemap == false %}<span class="nt" data-t="{{ include.p.title | escape }}"></span>{% else %}{{ include.p.title }}{% endif %}

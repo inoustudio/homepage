@@ -1,0 +1,74 @@
+# Pages CMS 설정: 사진 올리기·작업 관리 화면
+settings:
+  content:
+    merge: true
+
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: projects
+    label: 작업 (포트폴리오)
+    type: collection
+    path: _projects
+    filename: "{year}{month}{day}-{hour}{minute}.md"
+    view:
+      primary: title
+      fields: [title, category, date]
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: category
+        label: 분류
+        type: select
+        required: true
+        default: space
+        options:
+          values:
+            - { value: space, label: "Space (공간)" }
+            - { value: event, label: "Event (행사)" }
+            - { value: business, label: "Business (병원·기업)" }
+      - name: date
+        label: 순서 날짜 (날짜가 최근일수록 맨 앞에 보입니다)
+        type: date
+        required: true
+      - name: place
+        label: 장소 (선택)
+        type: string
+      - name: sitemap
+        label: 검색 노출 (끄면 구글·네이버 검색에 이 작업이 나오지 않게 요청합니다)
+        type: boolean
+        default: true
+      - name: cover
+        label: 목록에 보일 대표 사진 (비워 두면 첫 번째 사진)
+        type: image
+        options: { path: images/uploads }
+      - name: photos
+        label: 사진 (여러 장을 한 번에 끌어다 놓으세요)
+        type: image
+        options:
+          multiple: true
+          path: images/uploads
+      - name: body
+        label: 설명 (선택)
+        type: rich-text
+
+  - name: contact
+    label: 연락처
+    type: file
+    path: _data/contact.yml
+    format: yaml
+    fields:
+      - { name: phone, label: "전화번호 (예: 010-1234-5678, 비우면 숨김)", type: string }
+      - { name: email, label: "이메일 (비우면 숨김)", type: string }
+      - { name: kakao, label: "카카오톡 채널 주소 (비우면 숨김)", type: string }
+      - { name: instagram, label: 인스타그램 주소, type: string }
+      - { name: blog, label: 블로그 주소, type: string }
+      - { name: form_email, label: "문의 양식을 받을 이메일", type: string }

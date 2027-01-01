@@ -1,0 +1,24 @@
+title: INOU STUDIO | 이노우스튜디오
+description: 공간의 분위기와 현장의 순간을 담습니다. 인테리어 촬영부터 병원·기업 홍보 촬영, 행사 촬영까지 전국으로 찾아갑니다.
+url: "https://inoustudio.com"
+baseurl: ""
+lang: ko
+
+collections:
+  projects:
+    output: true
+    permalink: /work/:name/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "google1ed67d92dae7484d.html" }
+    values: { sitemap: false }
+  - scope: { path: "naverffa50c36e8a5474f6e2b030a56b37712.html" }
+    values: { sitemap: false }
+
+plugins:
+  - jekyll-redirect-from
+  - jekyll-sitemap
+
+exclude: [README.md, Gemfile, Gemfile.lock, scripts, vendor, .pages.yml, _projects/README.md]

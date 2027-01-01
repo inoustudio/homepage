@@ -1,0 +1,4 @@
+{%- comment -%} 이메일 주소를 코드에 통째로 적지 않고, 방문자 화면에서만 합쳐 보여줍니다 (수집 프로그램 방지) {%- endcomment -%}
+{%- assign ep = include.e | split: "@" -%}
+<a class="em{% if include.cls %} {{ include.cls }}{% endif %}" data-eu="{{ ep[0] }}" data-ed="{{ ep[1] }}" href="#">{% if include.label %}<small>{{ include.label }}</small>{% endif %}<span>{{ ep[0] }} (at) {{ ep[1] | replace: ".", " (dot) " }}</span></a>
+<script>document.querySelectorAll('a[data-eu]:not([data-ok])').forEach(function(a){var e=a.dataset.eu+'@'+a.dataset.ed;a.href='mailto:'+e;a.lastChild.textContent=e;a.dataset.ok=1;});</script>
